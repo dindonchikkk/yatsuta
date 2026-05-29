@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЯЦУТА — Логістична компанія | yatsuta.com.ua</title>
+<meta name="description" content="ЯЦУТА — логістична компанія. Перевезення вантажів по Україні та Європі.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='8' fill='%23E85D04'/><text y='.9em' font-size='60' font-family='sans-serif' font-weight='900' fill='white' x='10'>Я</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Geologica:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --orange: #E85D04;
+    --orange-light: #F48C06;
+    --cream: #F4F1EC;
+    --gray: #6B7280;
+    --light: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Geologica', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4rem;
+    height: 68px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Geologica', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--orange-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: 68px;
+    position: relative;
+    overflow: hidden;
+  }
+
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(232,93,4,0.15);
+    border: 1px solid rgba(232,93,4,0.3);
+    color: var(--orange-light);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    align-self: center;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .accent { color: var(--orange); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.9rem;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 4rem 4rem 4rem 2rem;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+  }
+
+  .route-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .route-card:hover { border-color: rgba(232,93,4,0.4); }
+
+  .route-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .route-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .route-status {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .status-active { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .status-transit { background: rgba(232,93,4,0.15); color: var(--orange-light); }
+  .status-prep { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+
+  .route-path {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .route-arrow {
+    color: var(--orange);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .route-meta {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+
+  .stat-cell {
+    background: rgba(255,255,255,0.04);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--orange);
+    display: block;
+  }
+
+  .stat-lbl {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--orange);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stats-bar-item {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .stats-bar-item:last-child { border-right: none; }
+
+  .stats-bar-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+  }
+
+  .stats-bar-lbl {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 0.4rem;
+    letter-spacing: 0.04em;
+    display: block;
+  }
+
+  /* SERVICES */
+  .section {
+    padding: 6rem 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid rgba(13,27,42,0.08);
+    border-radius: 6px;
+    padding: 2rem 1.75rem;
+  }
+
+  .svc-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .svc-num { display: none; }
+
+  .svc-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .svc-desc {
+    font-size: 0.87rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  .why-section {
+    background: #fff;
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .why-left .section-title { color: var(--navy); }
+  .why-left .section-desc { color: var(--gray); }
+
+  .why-list { list-style: none; }
+
+  .why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(13,27,42,0.07);
+  }
+
+  .why-item:first-child { border-top: 1px solid rgba(13,27,42,0.07); }
+
+  .why-check {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(232,93,4,0.1);
+    color: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .why-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--navy);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+
+  .why-text span {
+    font-size: 0.83rem;
+    color: var(--gray);
+    line-height: 1.55;
+  }
+
+  /* MAP SECTION */
+  .geo-section {
+    padding: 6rem 4rem;
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .geo-section .section-tag,
+  .geo-section .section-title,
+  .geo-section .section-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .geo-section .section-desc { margin-bottom: 3rem; }
+
+  .directions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .dir-card {
+    background: #fff;
+    border: 1px solid rgba(13,27,42,0.08);
+    border-radius: 6px;
+    padding: 1.75rem 1.25rem;
+    text-align: left;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .dir-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 4px 20px rgba(232,93,4,0.1);
+  }
+
+  .dir-flag { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+
+  .dir-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .dir-routes {
+    font-size: 0.78rem;
+    color: var(--gray);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--orange);
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-left h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .contact-left p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    font-family: 'Geologica', sans-serif;
+    font-size: 0.9rem;
+    color: #fff;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.5); }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.2);
+  }
+
+  .contact-form textarea { height: 100px; resize: none; }
+
+  .btn-white {
+    background: #fff;
+    color: var(--orange);
+    font-family: 'Geologica', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+
+  .btn-white:hover { opacity: 0.92; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">ЯЦ<span>УТА</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Послуги</a></li>
+    <li><a href="#why">Про нас</a></li>
+    <li><a href="#geography">Напрямки</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Отримати пропозицію</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Логістика нового рівня</div>
+    <h1>Ваш вантаж —<br>наша <span class="accent">відповідальність</span></h1>
+    <p class="hero-desc">
+      Логістична компанія ЯЦУТА — надійний партнер у доставці вантажів по Україні та Європі.
+      Швидко, безпечно, прозоро.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Замовити перевезення</a>
+      <a href="#services" class="btn-outline">Наші послуги</a>
+    </div>
+  </div>
+
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-tag">Що ми робимо</div>
+  <h2 class="section-title">Повний спектр<br>логістичних послуг</h2>
+  <p class="section-desc">Від збірних вантажів до повних фур — забезпечуємо безперебійну доставку з індивідуальним підходом до кожного клієнта.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🚛</div>
+      <div class="svc-title">Автомобільні перевезення</div>
+      <p class="svc-desc">Доставка вантажів по Україні та до країн ЄС. Тентовані причепи, рефрижератори, мегатрейлери. FTL та LTL.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">❄️</div>
+      <div class="svc-title">Рефрижераторні перевезення</div>
+      <p class="svc-desc">Температурний режим від −20°C до +12°C. Харчова продукція, фармацевтика, квіти та швидкопсувні товари.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">📦</div>
+      <div class="svc-title">Збірні вантажі (LTL)</div>
+      <p class="svc-desc">Економне рішення для невеликих партій товару. Консолідація вантажів з різних точок в один рейс.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">🛃</div>
+      <div class="svc-title">Митне оформлення</div>
+      <p class="svc-desc">Повний супровід вантажу на митниці. Декларування, отримання дозволів, робота з документацією.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">🏭</div>
+      <div class="svc-title">Складська логістика</div>
+      <p class="svc-desc">Відповідальне зберігання, комплектація та підготовка вантажу до відправки. Партнерські склади в Польщі та Німеччині.</p>
+    </div>
+    <div class="service-card">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">📡</div>
+      <div class="svc-title">GPS-моніторинг</div>
+      <p class="svc-desc">Відстеження вантажу в реальному часі. Онлайн-доступ до статусу рейсу та повна прозорість ланцюжка поставок.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="why-left">
+    <div class="section-tag">Чому ЯЦУТА</div>
+    <h2 class="section-title">Надійність з<br>першого рейсу</h2>
+    <p class="section-desc">Ми — молода команда з серйозним підходом. Будуємо репутацію на чесності, відповідальності та якості сервісу.</p>
+    <a href="#contact" class="btn-primary" style="margin-top:1rem; display:inline-block;">Поговорити з менеджером</a>
+  </div>
+
+  <div class="why-right">
+    <ul class="why-list">
+      <li class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <strong>Персональний менеджер</strong>
+          <span>Ваш вантаж веде один відповідальний спеціаліст від заявки до доставки.</span>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <strong>Страхування вантажу</strong>
+          <span>Повне страхове покриття від CMR до дверей отримувача. Ніяких прихованих ризиків.</span>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <strong>Гнучкі умови оплати</strong>
+          <span>Відстрочка платежу до 30 днів для постійних партнерів. Прозорий договір.</span>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <strong>Власний парк автомобілів</strong>
+          <span>Сучасні тягачі Euro 6. Регулярне технічне обслуговування та GPS-трекінг на кожному авто.</span>
+        </div>
+      </li>
+      <li class="why-item">
+        <div class="why-check">✓</div>
+        <div class="why-text">
+          <strong>Підтримка 24/7</strong>
+          <span>Диспетчерська служба без вихідних. Завжди відповімо на ваш запит протягом 15 хвилин.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- GEOGRAPHY -->
+<section class="geo-section" id="geography">
+  <div class="section-tag">Географія</div>
+  <h2 class="section-title">Основні напрямки</h2>
+  <p class="section-desc">Регулярні рейси до країн Євросоюзу та по всій Україні. Організовуємо перевезення по всій Європі.</p>
+
+  <div class="directions-grid">
+    <div class="dir-card">
+      <span class="dir-flag">🇵🇱</span>
+      <div class="dir-name">Польща</div>
+      <div class="dir-routes">Варшава, Краків, Познань, Вроцлав</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇩🇪</span>
+      <div class="dir-name">Німеччина</div>
+      <div class="dir-routes">Берлін, Мюнхен, Гамбург, Франкфурт</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇦🇹</span>
+      <div class="dir-name">Австрія</div>
+      <div class="dir-routes">Відень, Грац, Лінц, Зальцбург</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇨🇿</span>
+      <div class="dir-name">Чехія</div>
+      <div class="dir-routes">Прага, Брно, Острава, Пльзень</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇫🇷</span>
+      <div class="dir-name">Франція</div>
+      <div class="dir-routes">Париж, Ліон, Марсель, Страсбург</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇮🇹</span>
+      <div class="dir-name">Італія</div>
+      <div class="dir-routes">Мілан, Рим, Турин, Болонья</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇧🇪</span>
+      <div class="dir-name">Бельгія</div>
+      <div class="dir-routes">Брюссель, Антверпен, Гент</div>
+    </div>
+    <div class="dir-card">
+      <span class="dir-flag">🇺🇦</span>
+      <div class="dir-name">Україна</div>
+      <div class="dir-routes">Всі регіони країни</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <h2>Отримайте безкоштовний розрахунок вартості</h2>
+    <p>Заповніть форму — наш менеджер зв'яжеться з вами протягом 15 хвилин та запропонує найвигідніші умови.</p>
+    <div style="margin-top:2rem; display:flex; flex-direction:column; gap:0.75rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem; color:rgba(255,255,255,0.85); font-size:0.9rem;">
+        <span style="font-size:1.1rem;">📞</span>
+        <span>+38 (067) 000-00-00</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; color:rgba(255,255,255,0.85); font-size:0.9rem;">
+        <span style="font-size:1.1rem;">✉️</span>
+        <span>info@yatsuta-logistics.ua</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; color:rgba(255,255,255,0.85); font-size:0.9rem;">
+        <span style="font-size:1.1rem;">📍</span>
+        <span>м. Київ, вул. Логістична 1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-form">
+      <input type="text" placeholder="Ваше ім'я та компанія">
+      <input type="tel" placeholder="Номер телефону">
+      <input type="text" placeholder="Звідки → Куди (маршрут)">
+      <input type="text" placeholder="Вага та тип вантажу">
+      <textarea placeholder="Додаткова інформація або питання"></textarea>
+      <button class="btn-white">Розрахувати вартість →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ЯЦ<span>УТА</span></div>
+  <ul class="footer-links">
+    <li><a href="#services">Послуги</a></li>
+    <li><a href="#why">Про компанію</a></li>
+    <li><a href="#geography">Напрямки</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+  <p class="footer-copy">© 2024 ЯЦУТА. Всі права захищені.</p>
+</footer>
+
+</body>
+</html>
